@@ -1,0 +1,32 @@
+{
+  "buildCommand": "npm install",
+  "devCommand": "npm run dev",
+  "outputDirectory": "public",
+  "installCommand": "npm install",
+  "framework": "express",
+  "nodeVersion": "18.x",
+  "functions": {
+    "api/**/*.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "api/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "public/$1"
+    },
+    {
+      "src": "/(.*).html",
+      "dest": "/public/$1.html"
+    },
+    {
+      "src": "/(?!api)",
+      "dest": "/public/index.html"
+    }
+  ]
+}
